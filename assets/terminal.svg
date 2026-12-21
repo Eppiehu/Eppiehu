@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" width="1200" height="390" role="img" aria-label="Pull requests by Eppiehu">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0f1a"/><stop offset="1" stop-color="#111827"/></linearGradient>
+<filter id="glow" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#ffffff" opacity="0.025"/></pattern>
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:19px}</style>
+</defs>
+<rect width="1200" height="390" rx="16" fill="url(#bg)"/>
+<rect x="1" y="1" width="1198" height="388" rx="15" fill="none" stroke="#22d3ee" stroke-opacity="0.35"/>
+<rect width="1200" height="44" rx="16" fill="#161d2e"/><rect y="28" width="1200" height="16" fill="#161d2e"/>
+<circle cx="28" cy="22" r="7" fill="#f87171"/><circle cx="52" cy="22" r="7" fill="#fbbf24"/><circle cx="76" cy="22" r="7" fill="#34d399"/>
+<text x="600" y="28" text-anchor="middle" fill="#64748b" style="font-size:15px">eppiehu@pku: ~/open-source</text>
+<clipPath id="c0"><rect x="30" y="72" height="34" width="0"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.0000;0.0312;0.97;1" dur="16.0s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="96" clip-path="url(#c0)" fill="#e2e8f0"><tspan fill="#22d3ee">$</tspan> gh pr list --author Eppiehu --state all</text>
+<clipPath id="c1"><rect x="30" y="106" height="34" width="0"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.0469;0.0781;0.97;1" dur="16.0s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="130" clip-path="url(#c1)"><tspan fill="#34d399" filter="url(#glow)">✔ merged</tspan><tspan x="190" fill="#c4b5fd">verl#8458</tspan><tspan x="400" fill="#cbd5e1">detached k3 reward can ascend reverse KL → reject config</tspan></text>
+<clipPath id="c2"><rect x="30" y="140" height="34" width="0"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.0938;0.1250;0.97;1" dur="16.0s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="164" clip-path="url(#c2)"><tspan fill="#34d399" filter="url(#glow)">✔ merged</tspan><tspan x="190" fill="#c4b5fd">rocketmq#11416</tspan><tspan x="400" fill="#cbd5e1">consumeMessage -c 2 printed only 1 message</tspan></text>
+<clipPath id="c3"><rect x="30" y="174" height="34" width="0"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.1406;0.1719;0.97;1" dur="16.0s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="198" clip-path="url(#c3)"><tspan fill="#34d399" filter="url(#glow)">✔ merged</tspan><tspan x="190" fill="#c4b5fd">rocketmq#11414</tspan><tspan x="400" fill="#cbd5e1">sendMessage trimmed body whitespace</tspan></text>
+<clipPath id="c4"><rect x="30" y="208" height="34" width="0"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.1875;0.2188;0.97;1" dur="16.0s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="232" clip-path="url(#c4)"><tspan fill="#34d399" filter="url(#glow)">✔ merged</tspan><tspan x="190" fill="#c4b5fd">rocketmq#11399</tspan><tspan x="400" fill="#cbd5e1">docs: end-time flag -d → -e</tspan></text>
+<clipPath id="c5"><rect x="30" y="242" height="34" width="0"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.2344;0.2656;0.97;1" dur="16.0s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="266" clip-path="url(#c5)"><tspan fill="#fbbf24" filter="url(#glow)">◷ review</tspan><tspan x="190" fill="#c4b5fd">verl#9034</tspan><tspan x="400" fill="#cbd5e1">in-reward KL: only k1 gives −∇KL (cos −0.89 for k3)</tspan></text>
+<clipPath id="c6"><rect x="30" y="276" height="34" width="0"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.2812;0.3125;0.97;1" dur="16.0s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="300" clip-path="url(#c6)"><tspan fill="#fbbf24" filter="url(#glow)">◷ review</tspan><tspan x="190" fill="#c4b5fd">verl#8386</tspan><tspan x="400" fill="#cbd5e1">k3 went negative in FP32 → expm1(x) − x</tspan></text>
+<clipPath id="c7"><rect x="30" y="310" height="34" width="0"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.3281;0.3594;0.97;1" dur="16.0s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="334" clip-path="url(#c7)"><tspan fill="#fbbf24" filter="url(#glow)">◷ review</tspan><tspan x="190" fill="#c4b5fd">rllm#942</tspan><tspan x="400" fill="#cbd5e1">Metaspace ▁ silently zeroed distill advantages</tspan></text>
+<text x="36" y="362" fill="#22d3ee" opacity="0">$ <tspan fill="#e2e8f0">█</tspan><animate attributeName="opacity" values="0;0;1;0;1;0;1;1;0" keyTimes="0;0.3750;0.4050;0.4550;0.5050;0.5550;0.6050;0.97;1" dur="16.0s" repeatCount="indefinite"/></text>
+<rect width="1200" height="390" rx="16" fill="url(#scan)"/>
+<rect x="0" y="-30" width="1200" height="30" fill="#22d3ee" opacity="0.05"><animate attributeName="y" values="-30;390" dur="5s" repeatCount="indefinite"/></rect>
+</svg>
