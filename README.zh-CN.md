@@ -2,13 +2,20 @@
 
 <p align="center"><a href="https://github.com/Eppiehu?tab=repositories">仓库</a> &nbsp;·&nbsp; <a href="https://github.com/search?q=is%3Apr+author%3AEppiehu&amp;type=pullrequests">我的 PR</a> &nbsp;·&nbsp; <a href="https://wangchuanglab.com/">主页</a> &nbsp;|&nbsp; <a href="https://github.com/Eppiehu">English</a> · <b>中文</b></p>
 
-嗨，我是 **Adrian**，北京大学在读硕士，做 **大模型后训练** 和 **RL 训练框架**。我最关心的问题是：训练代码算出来的梯度，真的是公式里写的那个梯度吗？
+我是 **Adrian**，北京大学硕士研究生，研究**大模型后训练与训练系统**。我常问自己：训练代码算出来的梯度，真的是公式里写的那个梯度吗？
+
+### 研究方向
+
+- **强化学习** · 策略梯度、奖励设计与同策略蒸馏（On-Policy Distillation）。我用可复现的小例子，检验不同的 KL 估计量如何影响策略更新。
+- **训练系统** · 混合精度、CUDA 与分布式训练。我关注如何在不改变计算结果的前提下减少显存占用。
+
+### 代表项目
 
 <table>
 <tr>
 <td width="50%" valign="top">
 <a href="https://github.com/Eppiehu/llm-post-training-lab"><img src="./assets/card-posttrain.svg" width="100%" alt="llm-post-training-lab"></a>
-<p>手写 GRPO 和 DPO 损失并与 trl 数值对齐。Countdown 算式题测试正确率从 <b>3.5%</b> 提升到 <b>68.5%</b>；多步 agent 任务留出成功率 <b>17.1% → 82.1% → 95.4%</b>（SFT → DPO）。</p>
+<p>手写 GRPO 和 DPO 损失并与 TRL 数值对齐。Countdown 算式题测试正确率从 <b>3.5%</b> 提升到 <b>68.5%</b>；多步 agent 任务留出成功率 <b>17.1% → 82.1% → 95.4%</b>（SFT → DPO）。</p>
 <p><a href="https://github.com/Eppiehu/llm-post-training-lab/tree/main/proj1_grpo">GRPO</a> &nbsp;·&nbsp; <a href="https://github.com/Eppiehu/llm-post-training-lab/tree/main/proj2_agent">Agent SFT + DPO</a></p>
 </td>
 <td width="50%" valign="top">
@@ -21,10 +28,10 @@
 
 ### 开源贡献
 
-<img src="./assets/terminal.svg" width="100%" alt="PR 列表：已合并 verl#8458、RocketMQ#11416/#11414/#11399；在审 verl#9034、verl#8386、rLLM#942">
+<img src="./assets/terminal.svg" width="100%" alt="部分 PR：已合并至 verl 和 RocketMQ；待合并的提案涉及 verl、Unsloth Zoo 和 PyTorch">
 
 <details>
-<summary><b>展开看每个 PR 修了什么</b></summary>
+<summary><b>展开查看已合并的修复和待审提案</b></summary>
 <br>
 
 **已合并**
@@ -34,10 +41,23 @@
 - **[RocketMQ #11414](https://github.com/apache/rocketmq/pull/11414)**　`sendMessage` 会裁掉消息体首尾的空白。
 - **[RocketMQ #11399](https://github.com/apache/rocketmq/pull/11399)**　文档里的结束时间参数写成了解析器不认的 `-d`。
 
-**在审**
+**进行中的 PR**
 
+- **[verl #9440](https://github.com/verl-project/verl/pull/9440)**　修复 token 概率接近 1 时，DPPO 因舍入误差误判是否裁剪梯度的问题。
+- **[Unsloth Zoo #4044](https://github.com/unslothai/unsloth-zoo/pull/4044)**　从原始 logits 计算 GRPO 熵时，复用指数运算的缓冲区，减少临时显存占用。
+- **[PyTorch #210696](https://github.com/pytorch/pytorch/pull/210696)**　启用确定性模式时，在 CUDA 上按固定顺序累加抗锯齿双线性插值的反向梯度。
+- **[Transformers #52316](https://github.com/huggingface/transformers/pull/52316)**　文本生成流水线返回 token ID 时一并保留生成分数。
+- **[Unsloth #24981](https://github.com/unslothai/unsloth/pull/24981)**　避免恒定奖励因 FP32 舍入误差而产生虚假的 GRPO 训练信号。
 - **[verl #9034](https://github.com/verl-project/verl/pull/9034)**　KL 惩罚放进 reward 时只通过策略梯度起作用，只有 k1 的期望梯度等于 −∇KL；k3 在两步的例子里方向甚至相反（cosine −0.89）。
 - **[verl #8386](https://github.com/verl-project/verl/pull/8386)**　k3 = eˣ − 1 − x 恒非负，但 FP32 下 x = −1e-4 时算出 −1.66e-8，累加后会让该拒绝的样本通过阈值。改用 `expm1(x) − x`。
 - **[rLLM #942](https://github.com/rllm-org/rllm/pull/942)**　字节对齐把 Metaspace 的 `▁` 当成字面文本，对齐失败后反向 KL 蒸馏的优势全部变成 0。
 
 </details>
+
+### 荣誉与奖项
+
+**2024 · Finalist（F 奖）** — 美国大学生数学建模竞赛（COMAP MCM）
+
+### 联系我
+
+如果你也在研究强化学习训练或模型评测，欢迎交流。[个人网站](https://wangchuanglab.com/)
