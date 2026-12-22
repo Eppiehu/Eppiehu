@@ -37,7 +37,7 @@
 | **PyTorch** | [#210696](https://github.com/pytorch/pytorch/pull/210696) | 为抗锯齿双线性插值增加确定性的 CUDA 反向计算。 |
 | **Transformers** | [#52316](https://github.com/huggingface/transformers/pull/52316) | 文本生成流水线返回 token ID 时，一并保留生成分数。 |
 | **vLLM** | [#76438](https://github.com/vllm-project/vllm/pull/76438) | 修复按字典或列表参数分组时，压测对比图报错的问题。 |
-| **Megatron-LM** | [#10946](https://github.com/NVIDIA/Megatron-LM/pull/10946) | 草稿：让 Nemotron VL 封装层正确传递 <code>compute_mtp_loss</code>，RL 打分时可以关闭该损失。 |
+| **Megatron-LM** | [#10946](https://github.com/NVIDIA/Megatron-LM/pull/10946) | 让 Nemotron VL 封装层正确传递 <code>compute_mtp_loss</code>，RL 打分时可以关闭该损失。 |
 | **Unsloth** | [#24981](https://github.com/unslothai/unsloth/pull/24981) | 避免 FP32 舍入误差让恒定奖励的分组稀释 GRPO 训练信号。 |
 | **Unsloth** | [#24810](https://github.com/unslothai/unsloth/pull/24810) | 数值奖励能正确识别 <code>1/2,</code> 这类后面带逗号的分数。 |
 | **Unsloth Zoo** | [#4044](https://github.com/unslothai/unsloth-zoo/pull/4044) | GRPO 熵的前向计算复用缓冲区，降低显存峰值。 |
@@ -70,4 +70,4 @@
 
 ### 联系我
 
-如果你也在研究强化学习训练或模型评测，欢迎交流。[个人网站](https://wangchuanglab.com/)
+如果你也在研究强化学习训练或模型评测，欢迎交流。[wangchuang26@stu.pku.edu.cn](mailto:wangchuang26@stu.pku.edu.cn) · [个人网站](https://wangchuanglab.com/)

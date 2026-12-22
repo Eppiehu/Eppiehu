@@ -37,7 +37,7 @@ Hi, I'm **Adrian**, an M.S. student at Peking University. I work on **LLM post-t
 | **PyTorch** | [#210696](https://github.com/pytorch/pytorch/pull/210696) | Adds a deterministic CUDA backward pass for antialiased bilinear interpolation. |
 | **Transformers** | [#52316](https://github.com/huggingface/transformers/pull/52316) | Keeps generation scores when the text-generation pipeline returns token IDs. |
 | **vLLM** | [#76438](https://github.com/vllm-project/vllm/pull/76438) | Fixes benchmark sweep plots that crash when curves are grouped by dict or list parameters. |
-| **Megatron-LM** | [#10946](https://github.com/NVIDIA/Megatron-LM/pull/10946) | Draft: passes <code>compute_mtp_loss</code> through the Nemotron VL wrapper, so RL scoring can turn it off. |
+| **Megatron-LM** | [#10946](https://github.com/NVIDIA/Megatron-LM/pull/10946) | Passes <code>compute_mtp_loss</code> through the Nemotron VL wrapper, so RL scoring can turn it off. |
 | **Unsloth** | [#24981](https://github.com/unslothai/unsloth/pull/24981) | Stops FP32 rounding from letting constant-reward groups dilute the GRPO signal. |
 | **Unsloth** | [#24810](https://github.com/unslothai/unsloth/pull/24810) | Grades fractions such as <code>1/2,</code> by value in the numeric GRPO reward. |
 | **Unsloth Zoo** | [#4044](https://github.com/unslothai/unsloth-zoo/pull/4044) | Reuses a buffer in the GRPO entropy forward pass to lower peak memory. |
@@ -70,4 +70,4 @@ Hi, I'm **Adrian**, an M.S. student at Peking University. I work on **LLM post-t
 
 ### Get in touch
 
-If you're working on RL training or model evaluation, I'd love to compare notes. [Personal website](https://wangchuanglab.com/)
+If you're working on RL training or model evaluation, I'd love to compare notes. [wangchuang26@stu.pku.edu.cn](mailto:wangchuang26@stu.pku.edu.cn) · [Personal website](https://wangchuanglab.com/)
