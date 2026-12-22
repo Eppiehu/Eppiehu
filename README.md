@@ -15,7 +15,7 @@ Hi, I'm **Adrian**, an M.S. student at Peking University. I work on **LLM post-t
 <tr>
 <td width="50%" valign="top">
 <a href="https://github.com/Eppiehu/llm-post-training-lab"><img src="./assets/card-posttrain.svg" width="100%" alt="llm-post-training-lab"></a>
-<p>Hand-written GRPO and DPO losses, numerically matched against TRL. Countdown test accuracy goes from <b>3.5%</b> to <b>68.5%</b>; held-out success on a multi-step agent task goes <b>17.1% → 82.1% → 95.4%</b> (SFT → DPO).</p>
+<p>Hand-written GRPO and DPO losses, numerically matched against TRL. Accuracy on three-number Countdown test problems goes from <b>3.5%</b> to <b>68.5%</b>; SFT raises held-out success on a multi-step agent task from <b>17.1%</b> to <b>82.1%</b>. Adding DPO with cross-entropy gives <b>93.8%</b>, but cross-entropy alone gives <b>95.4%</b>.</p>
 <p><a href="https://github.com/Eppiehu/llm-post-training-lab/tree/main/proj1_grpo">GRPO</a> &nbsp;·&nbsp; <a href="https://github.com/Eppiehu/llm-post-training-lab/tree/main/proj2_agent">Agent SFT + DPO</a></p>
 </td>
 <td width="50%" valign="top">
@@ -28,10 +28,25 @@ Hi, I'm **Adrian**, an M.S. student at Peking University. I work on **LLM post-t
 
 ### Open source
 
-<img src="./assets/terminal.svg" width="100%" alt="Selected PRs: merged in verl and RocketMQ; open in verl, Unsloth Zoo and PyTorch">
+<img src="./assets/terminal.svg" width="100%" alt="Selected PRs: merged in verl and RocketMQ; under review in PyTorch, Transformers, vLLM, Megatron-LM, Unsloth and verl">
+
+**Under review**
+
+| Project | PR | Change |
+| :-- | :-- | :-- |
+| **PyTorch** | [#210696](https://github.com/pytorch/pytorch/pull/210696) | Adds a deterministic CUDA backward pass for antialiased bilinear interpolation. |
+| **Transformers** | [#52316](https://github.com/huggingface/transformers/pull/52316) | Keeps generation scores when the text-generation pipeline returns token IDs. |
+| **vLLM** | [#76438](https://github.com/vllm-project/vllm/pull/76438) | Fixes benchmark sweep plots that crash when curves are grouped by dict or list parameters. |
+| **Megatron-LM** | [#10946](https://github.com/NVIDIA/Megatron-LM/pull/10946) | Draft: passes <code>compute_mtp_loss</code> through the Nemotron VL wrapper, so RL scoring can turn it off. |
+| **Unsloth** | [#24981](https://github.com/unslothai/unsloth/pull/24981) | Stops FP32 rounding from letting constant-reward groups dilute the GRPO signal. |
+| **Unsloth** | [#24810](https://github.com/unslothai/unsloth/pull/24810) | Grades fractions such as <code>1/2,</code> by value in the numeric GRPO reward. |
+| **Unsloth Zoo** | [#4044](https://github.com/unslothai/unsloth-zoo/pull/4044) | Reuses a buffer in the GRPO entropy forward pass to lower peak memory. |
+| **Unsloth Zoo** | [#4040](https://github.com/unslothai/unsloth-zoo/pull/4040) | Skips the entropy backward pass when the adaptive bonus is zero. |
+| **Unsloth Zoo** | [#4039](https://github.com/unslothai/unsloth-zoo/pull/4039) | Keeps excluded samples from changing the adaptive entropy bonus. |
+| **verl** | [#9440](https://github.com/verl-project/verl/pull/9440) | Stabilizes the DPPO clipping decision when a token probability is close to one. |
 
 <details>
-<summary><b>Selected fixes and proposals</b></summary>
+<summary><b>Merged fixes and more proposals</b></summary>
 <br>
 
 **Merged**
@@ -41,13 +56,8 @@ Hi, I'm **Adrian**, an M.S. student at Peking University. I work on **LLM post-t
 - **[RocketMQ #11414](https://github.com/apache/rocketmq/pull/11414)**　`sendMessage` trimmed leading/trailing whitespace from the message body.
 - **[RocketMQ #11399](https://github.com/apache/rocketmq/pull/11399)**　Docs listed the end-time flag as `-d`, which the parser doesn't accept.
 
-**Open pull requests**
+**More under review**
 
-- **[verl #9440](https://github.com/verl-project/verl/pull/9440)**　Stabilize the DPPO clipping decision when a token probability is close to one.
-- **[Unsloth Zoo #4044](https://github.com/unslothai/unsloth-zoo/pull/4044)**　Reuse the exponential buffer when computing GRPO entropy from raw logits.
-- **[PyTorch #210696](https://github.com/pytorch/pytorch/pull/210696)**　Accumulate gradients in a fixed order for antialiased bilinear interpolation on CUDA when determinism is enabled.
-- **[Transformers #52316](https://github.com/huggingface/transformers/pull/52316)**　Keep generation scores when the text generation pipeline returns token IDs.
-- **[Unsloth #24981](https://github.com/unslothai/unsloth/pull/24981)**　Keep constant GRPO rewards from creating a training signal through FP32 rounding.
 - **[verl #9034](https://github.com/verl-project/verl/pull/9034)**　A KL penalty placed in the reward acts only through the policy gradient, and only k1's expected gradient equals −∇KL; in a two-step example k3 even points the opposite way (cosine −0.89).
 - **[verl #8386](https://github.com/verl-project/verl/pull/8386)**　k3 = eˣ − 1 − x is never negative, yet in FP32 x = −1e-4 gives −1.66e-8, and summed over tokens this lets samples that should be rejected pass the threshold. Uses `expm1(x) − x`.
 - **[rLLM #942](https://github.com/rllm-org/rllm/pull/942)**　Byte alignment treated Metaspace `▁` as literal text; when alignment failed, reverse-KL distillation advantages all became 0.
