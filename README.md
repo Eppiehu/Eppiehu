@@ -4,6 +4,8 @@
 
 Hi, I'm **Adrian**, an M.S. student at Peking University. I work on **LLM post-training** and the systems behind it. One question guides my work: does the training code compute the gradient the math predicts?
 
+**Open-source contributor** to [Unsloth](https://github.com/unslothai/unsloth/pull/24810), [verl](https://github.com/verl-project/verl/pull/8458) and [Apache RocketMQ](https://github.com/apache/rocketmq/pull/11416).
+
 ### Research interests
 
 - **Reinforcement learning** · Policy gradients, reward design and on-policy distillation. I use small, reproducible examples to check how KL estimators change an update.
@@ -28,7 +30,7 @@ Hi, I'm **Adrian**, an M.S. student at Peking University. I work on **LLM post-t
 
 ### Open source
 
-<img src="./assets/terminal.svg" width="100%" alt="Selected PRs: merged in verl and RocketMQ; under review in PyTorch, Transformers, vLLM, Megatron-LM, Unsloth and verl">
+<img src="./assets/terminal.svg" width="100%" alt="Selected PRs: merged in Unsloth, verl and RocketMQ; under review in PyTorch, Transformers, vLLM, Megatron-LM, Unsloth and verl">
 
 **Under review**
 
@@ -39,7 +41,6 @@ Hi, I'm **Adrian**, an M.S. student at Peking University. I work on **LLM post-t
 | **vLLM** | [#76438](https://github.com/vllm-project/vllm/pull/76438) | Fixes benchmark sweep plots that crash when curves are grouped by dict or list parameters. |
 | **Megatron-LM** | [#10946](https://github.com/NVIDIA/Megatron-LM/pull/10946) | Passes <code>compute_mtp_loss</code> through the Nemotron VL wrapper, so RL scoring can turn it off. |
 | **Unsloth** | [#24981](https://github.com/unslothai/unsloth/pull/24981) | Stops FP32 rounding from letting constant-reward groups dilute the GRPO signal. |
-| **Unsloth** | [#24810](https://github.com/unslothai/unsloth/pull/24810) | Grades fractions such as <code>1/2,</code> by value in the numeric GRPO reward. |
 | **Unsloth Zoo** | [#4044](https://github.com/unslothai/unsloth-zoo/pull/4044) | Reuses a buffer in the GRPO entropy forward pass to lower peak memory. |
 | **Unsloth Zoo** | [#4040](https://github.com/unslothai/unsloth-zoo/pull/4040) | Skips the entropy backward pass when the adaptive bonus is zero. |
 | **Unsloth Zoo** | [#4039](https://github.com/unslothai/unsloth-zoo/pull/4039) | Keeps excluded samples from changing the adaptive entropy bonus. |
@@ -51,6 +52,7 @@ Hi, I'm **Adrian**, an M.S. student at Peking University. I work on **LLM post-t
 
 **Merged**
 
+- **[Unsloth #24810](https://github.com/unslothai/unsloth/pull/24810)**　Unsloth Studio's numeric GRPO reward now grades fractions followed by a comma, such as `1/2,`, by value.
 - **[verl #8458](https://github.com/verl-project/verl/pull/8458)**　When a detached k3 estimate is used as a reward, an update can increase reverse KL even fully on-policy with no clipping. Rejects that estimator/update combination at startup, verified with exact expected-gradient tests.
 - **[RocketMQ #11416](https://github.com/apache/rocketmq/pull/11416)**　`consumeMessage -c 2` printed only one message when two queues held one each.
 - **[RocketMQ #11414](https://github.com/apache/rocketmq/pull/11414)**　`sendMessage` trimmed leading/trailing whitespace from the message body.

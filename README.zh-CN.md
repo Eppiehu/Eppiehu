@@ -4,6 +4,8 @@
 
 我是 **Adrian**，北京大学硕士研究生，研究**大模型后训练与训练系统**。我常问自己：训练代码算出来的梯度，真的是公式里写的那个梯度吗？
 
+**开源贡献者**：代码已合并至 [Unsloth](https://github.com/unslothai/unsloth/pull/24810)、[verl](https://github.com/verl-project/verl/pull/8458) 和 [Apache RocketMQ](https://github.com/apache/rocketmq/pull/11416)。
+
 ### 研究方向
 
 - **强化学习** · 策略梯度、奖励设计与同策略蒸馏（On-Policy Distillation）。我用可复现的小例子，检验不同的 KL 估计量如何影响策略更新。
@@ -28,7 +30,7 @@
 
 ### 开源贡献
 
-<img src="./assets/terminal.svg" width="100%" alt="部分 PR：已合并至 verl 和 RocketMQ；待审的涉及 PyTorch、Transformers、vLLM、Megatron-LM、Unsloth 和 verl">
+<img src="./assets/terminal.svg" width="100%" alt="部分 PR：已合并至 Unsloth、verl 和 RocketMQ；待审的涉及 PyTorch、Transformers、vLLM、Megatron-LM、Unsloth 和 verl">
 
 **待审的 PR**
 
@@ -39,7 +41,6 @@
 | **vLLM** | [#76438](https://github.com/vllm-project/vllm/pull/76438) | 修复按字典或列表参数分组时，压测对比图报错的问题。 |
 | **Megatron-LM** | [#10946](https://github.com/NVIDIA/Megatron-LM/pull/10946) | 让 Nemotron VL 封装层正确传递 <code>compute_mtp_loss</code>，RL 打分时可以关闭该损失。 |
 | **Unsloth** | [#24981](https://github.com/unslothai/unsloth/pull/24981) | 避免 FP32 舍入误差让恒定奖励的分组稀释 GRPO 训练信号。 |
-| **Unsloth** | [#24810](https://github.com/unslothai/unsloth/pull/24810) | 数值奖励能正确识别 <code>1/2,</code> 这类后面带逗号的分数。 |
 | **Unsloth Zoo** | [#4044](https://github.com/unslothai/unsloth-zoo/pull/4044) | GRPO 熵的前向计算复用缓冲区，降低显存峰值。 |
 | **Unsloth Zoo** | [#4040](https://github.com/unslothai/unsloth-zoo/pull/4040) | 自适应熵奖励为零时，跳过多余的反向计算。 |
 | **Unsloth Zoo** | [#4039](https://github.com/unslothai/unsloth-zoo/pull/4039) | 避免已排除的样本影响自适应熵奖励。 |
@@ -51,6 +52,7 @@
 
 **已合并**
 
+- **[Unsloth #24810](https://github.com/unslothai/unsloth/pull/24810)**　Unsloth Studio 的 GRPO 数值奖励能按数值识别 `1/2,` 这类后面带逗号的分数。
 - **[verl #8458](https://github.com/verl-project/verl/pull/8458)**　k3 估计量被 detach 后当 reward 用时，即使完全 on-policy、不做裁剪，更新也可能让反向 KL 上升。启动时拒绝这种组合，并用精确期望梯度测试验证。
 - **[RocketMQ #11416](https://github.com/apache/rocketmq/pull/11416)**　`consumeMessage -c 2` 在两个队列各有一条消息时只打印一条。
 - **[RocketMQ #11414](https://github.com/apache/rocketmq/pull/11414)**　`sendMessage` 会裁掉消息体首尾的空白。
