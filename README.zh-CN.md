@@ -13,6 +13,8 @@
 
 ### 代表项目
 
+我开发了 [**RewardFlip**](https://github.com/Eppiehu/RewardFlip)，用来检查修改奖励函数后，GRPO 的训练信号发生了什么变化。[在线示例](https://eppiehu.github.io/RewardFlip/)中，平均奖励保持在 0.5，但四个回答的优势值全部反号。你也可以在浏览器本地对比自己的评分数据。
+
 <table>
 <tr>
 <td width="50%" valign="top">

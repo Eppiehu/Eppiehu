@@ -13,6 +13,8 @@ Hi, I'm **Adrian**, an M.S. student at Peking University. I work on **LLM post-t
 
 ### Selected projects
 
+I built [**RewardFlip**](https://github.com/Eppiehu/RewardFlip) to check how changes to a reward function affect GRPO training signals. In the [interactive demo](https://eppiehu.github.io/RewardFlip/), mean reward stays at 0.5 while all four advantages change sign. You can also compare your own scores locally in the browser.
+
 <table>
 <tr>
 <td width="50%" valign="top">
