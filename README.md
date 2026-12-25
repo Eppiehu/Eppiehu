@@ -18,10 +18,10 @@ I built [**RewardFlip**](https://github.com/Eppiehu/RewardFlip) to check how cha
 <table>
 <tr>
 <td width="50%" valign="top">
+<p><a href="https://github.com/Eppiehu/SQL-Agent-GRPO"><b>SQL-Agent-GRPO</b></a><br>
+A 1.5B text-to-SQL agent trained on an 8 GB laptop GPU. SFT and GRPO raised test accuracy from 57.1% to <b>70.0%</b>. With an answer-only reward, <b>3 of 4</b> runs lost a habit the reward couldn't see, such as submitting an answer. Adding a KL penalty kept every habit in all 4 runs.</p>
 <p><a href="https://github.com/Eppiehu/Countdown-GRPO"><b>Countdown-GRPO</b></a><br>
 I compared two starting points for GRPO on three-number puzzles. Direct GRPO reached <b>69.9%</b> accuracy; a rejection-sampled SFT warm start reached <b>68.5%</b>.</p>
-<p><a href="https://github.com/Eppiehu/CraftLite"><b>CraftLite</b></a><br>
-An exact planner labels irreversible mistakes in a crafting game. On held-out tasks, training on preferred actions alone averaged <b>95.4%</b> success, versus <b>93.8%</b> with DPO added.</p>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/Eppiehu/EppieLM"><img src="./assets/card-eppielm.svg" width="100%" alt="EppieLM"></a>

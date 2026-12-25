@@ -18,10 +18,10 @@
 <table>
 <tr>
 <td width="50%" valign="top">
+<p><a href="https://github.com/Eppiehu/SQL-Agent-GRPO"><b>SQL-Agent-GRPO</b></a><br>
+在 8GB 显存的笔记本上训练的 1.5B Text-to-SQL agent。SFT 加 GRPO 把测试集正确率从 57.1% 提到 <b>70.0%</b>。奖励只看最后答案时，4 次训练有 <b>3 次</b>丢掉了奖励看不见的习惯，比如不再交答案；加上 KL，4 次都保住了。</p>
 <p><a href="https://github.com/Eppiehu/Countdown-GRPO"><b>Countdown-GRPO</b></a><br>
 在三数算式题上比较两种 GRPO 训练起点。直接做 GRPO 的平均正确率为 <b>69.9%</b>，先用拒绝采样做 SFT 再做 GRPO 为 <b>68.5%</b>。</p>
-<p><a href="https://github.com/Eppiehu/CraftLite"><b>CraftLite</b></a><br>
-用精确规划器标注多步合成任务中不可挽回的错误。只学习偏好动作时，留出任务平均成功率为 <b>95.4%</b>，加入 DPO 后为 <b>93.8%</b>。</p>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/Eppiehu/EppieLM"><img src="./assets/card-eppielm.svg" width="100%" alt="EppieLM"></a>
