@@ -18,9 +18,10 @@
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/Eppiehu/llm-post-training-lab"><img src="./assets/card-posttrain.svg" width="100%" alt="llm-post-training-lab"></a>
-<p>手写 GRPO 和 DPO 损失并与 TRL 数值对齐。Countdown 三个数的测试题正确率从 <b>3.5%</b> 提升到 <b>68.5%</b>；多步 agent 任务留出成功率经 SFT 由 <b>17.1%</b> 升至 <b>82.1%</b>；再加 DPO + 交叉熵为 <b>93.8%</b>，而只用交叉熵的对照组为 <b>95.4%</b>。</p>
-<p><a href="https://github.com/Eppiehu/llm-post-training-lab/tree/main/proj1_grpo">GRPO</a> &nbsp;·&nbsp; <a href="https://github.com/Eppiehu/llm-post-training-lab/tree/main/proj2_agent">Agent SFT + DPO</a></p>
+<p><a href="https://github.com/Eppiehu/Countdown-GRPO"><b>Countdown-GRPO</b></a><br>
+在三数算式题上比较两种 GRPO 训练起点。直接做 GRPO 的平均正确率为 <b>69.9%</b>，先用拒绝采样做 SFT 再做 GRPO 为 <b>68.5%</b>。</p>
+<p><a href="https://github.com/Eppiehu/CraftLite"><b>CraftLite</b></a><br>
+用精确规划器标注多步合成任务中不可挽回的错误。只学习偏好动作时，留出任务平均成功率为 <b>95.4%</b>，加入 DPO 后为 <b>93.8%</b>。</p>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/Eppiehu/EppieLM"><img src="./assets/card-eppielm.svg" width="100%" alt="EppieLM"></a>

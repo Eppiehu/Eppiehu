@@ -18,9 +18,10 @@ I built [**RewardFlip**](https://github.com/Eppiehu/RewardFlip) to check how cha
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/Eppiehu/llm-post-training-lab"><img src="./assets/card-posttrain.svg" width="100%" alt="llm-post-training-lab"></a>
-<p>Hand-written GRPO and DPO losses, numerically matched against TRL. Accuracy on three-number Countdown test problems goes from <b>3.5%</b> to <b>68.5%</b>; SFT raises held-out success on a multi-step agent task from <b>17.1%</b> to <b>82.1%</b>. Adding DPO with cross-entropy gives <b>93.8%</b>, but cross-entropy alone gives <b>95.4%</b>.</p>
-<p><a href="https://github.com/Eppiehu/llm-post-training-lab/tree/main/proj1_grpo">GRPO</a> &nbsp;·&nbsp; <a href="https://github.com/Eppiehu/llm-post-training-lab/tree/main/proj2_agent">Agent SFT + DPO</a></p>
+<p><a href="https://github.com/Eppiehu/Countdown-GRPO"><b>Countdown-GRPO</b></a><br>
+I compared two starting points for GRPO on three-number puzzles. Direct GRPO reached <b>69.9%</b> accuracy; a rejection-sampled SFT warm start reached <b>68.5%</b>.</p>
+<p><a href="https://github.com/Eppiehu/CraftLite"><b>CraftLite</b></a><br>
+An exact planner labels irreversible mistakes in a crafting game. On held-out tasks, training on preferred actions alone averaged <b>95.4%</b> success, versus <b>93.8%</b> with DPO added.</p>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/Eppiehu/EppieLM"><img src="./assets/card-eppielm.svg" width="100%" alt="EppieLM"></a>
