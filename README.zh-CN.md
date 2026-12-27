@@ -4,7 +4,7 @@
 
 我是 **Adrian**，北京大学硕士研究生，研究**大模型后训练与训练系统**。我常问自己：训练代码算出来的梯度，真的是公式里写的那个梯度吗？
 
-**开源贡献者**：代码已合并至 [Unsloth](https://github.com/unslothai/unsloth/pulls?q=is%3Apr+is%3Amerged+author%3AEppiehu)、[verl](https://github.com/verl-project/verl/pull/8458) 和 [Apache RocketMQ](https://github.com/apache/rocketmq/pull/11416)。
+**开源贡献者**：代码已合并至 [Unsloth](https://github.com/unslothai/unsloth/pull/24981)、[verl](https://github.com/verl-project/verl/pull/8458) 和 [Apache RocketMQ](https://github.com/apache/rocketmq/pull/11416)。
 
 ### 研究方向
 
@@ -41,8 +41,6 @@
 | :-- | :-- | :-- |
 | **Unsloth** | [#24981](https://github.com/unslothai/unsloth/pull/24981) | 避免 FP32 舍入误差让恒定奖励的分组稀释 GRPO 训练信号。 |
 | **Unsloth** | [#25217](https://github.com/unslothai/unsloth/pull/25217) | 标准答案是 `1.6e-19` 这种极小的数时，GRPO 数值奖励不再给 `0` 满分。 |
-| **Unsloth** | [#25225](https://github.com/unslothai/unsloth/pull/25225) | GRPO 数值奖励把 `-$1,000/2` 正确读成 −500，而不是 500。 |
-| **Unsloth** | [#24810](https://github.com/unslothai/unsloth/pull/24810) | GRPO 数值奖励能按数值识别 `1/2,` 这类后面带逗号的分数。 |
 | **Unsloth** | [#26182](https://github.com/unslothai/unsloth/pull/26182) | 背景材料提到全部选项时，GRPO 的 prompt 不再丢掉选项标签。 |
 | **verl** | [#8458](https://github.com/verl-project/verl/pull/8458) | 蒸馏时不再允许把 detach 后的 k3 估计量当作策略梯度的 reward：即使完全 on-policy、不做裁剪，更新也可能让反向 KL 上升。用精确期望梯度测试验证。 |
 | **RocketMQ** | [#11416](https://github.com/apache/rocketmq/pull/11416)、[#11414](https://github.com/apache/rocketmq/pull/11414)、[#11399](https://github.com/apache/rocketmq/pull/11399) | 修复 `mqadmin` 的消息计数、消息体首尾空白被裁掉，以及文档里写错的参数。 |

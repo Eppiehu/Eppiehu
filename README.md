@@ -4,7 +4,7 @@
 
 Hi, I'm **Adrian**, an M.S. student at Peking University. I work on **LLM post-training** and the systems behind it. One question guides my work: does the training code compute the gradient the math predicts?
 
-**Open-source contributor** to [Unsloth](https://github.com/unslothai/unsloth/pulls?q=is%3Apr+is%3Amerged+author%3AEppiehu), [verl](https://github.com/verl-project/verl/pull/8458) and [Apache RocketMQ](https://github.com/apache/rocketmq/pull/11416).
+**Open-source contributor** to [Unsloth](https://github.com/unslothai/unsloth/pull/24981), [verl](https://github.com/verl-project/verl/pull/8458) and [Apache RocketMQ](https://github.com/apache/rocketmq/pull/11416).
 
 ### Research interests
 
@@ -41,8 +41,6 @@ I compared two starting points for GRPO on three-number puzzles. Direct GRPO rea
 | :-- | :-- | :-- |
 | **Unsloth** | [#24981](https://github.com/unslothai/unsloth/pull/24981) | Stops FP32 rounding from letting constant-reward groups dilute the GRPO signal. |
 | **Unsloth** | [#25217](https://github.com/unslothai/unsloth/pull/25217) | With a tiny reference such as `1.6e-19`, the numeric GRPO reward no longer gives `0` full credit. |
-| **Unsloth** | [#25225](https://github.com/unslothai/unsloth/pull/25225) | The numeric GRPO reward reads `-$1,000/2` as −500, not 500. |
-| **Unsloth** | [#24810](https://github.com/unslothai/unsloth/pull/24810) | The numeric GRPO reward grades fractions followed by a comma, such as `1/2,`, by value. |
 | **Unsloth** | [#26182](https://github.com/unslothai/unsloth/pull/26182) | GRPO prompts keep their choice labels when the context mentions every option. |
 | **verl** | [#8458](https://github.com/verl-project/verl/pull/8458) | Rejects a detached k3 estimate as the policy-gradient reward in distillation: an update can increase reverse KL even fully on-policy with no clipping. Verified with exact expected-gradient tests. |
 | **RocketMQ** | [#11416](https://github.com/apache/rocketmq/pull/11416), [#11414](https://github.com/apache/rocketmq/pull/11414), [#11399](https://github.com/apache/rocketmq/pull/11399) | `mqadmin` fixes: message counting, whitespace in message bodies, and a wrong flag in the docs. |
