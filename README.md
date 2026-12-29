@@ -2,18 +2,21 @@
 
 <p align="center"><a href="https://github.com/Eppiehu?tab=repositories">Repos</a> &nbsp;·&nbsp; <a href="https://github.com/search?q=is%3Apr+author%3AEppiehu&amp;type=pullrequests">My PRs</a> &nbsp;·&nbsp; <a href="https://wangchuanglab.com/">Homepage</a> &nbsp;|&nbsp; <b>English</b> · <a href="https://github.com/Eppiehu/Eppiehu/blob/main/README.zh-CN.md">中文</a></p>
 
-Hi, I'm **Adrian**, an M.S. student at Peking University. I work on **LLM post-training** and the systems behind it. One question guides my work: does the training code compute the gradient the math predicts?
+I'm **Adrian Wang**, an M.S. student at Peking University's School of Software and Microelectronics. I work on **LLM post-training and RL systems**. Does the code compute the gradient the math predicts? How much GPU memory can we save without changing it?
 
-**Open-source contributor** to [Unsloth](https://github.com/unslothai/unsloth/pull/24981), [verl](https://github.com/verl-project/verl/pull/8458) and [Apache RocketMQ](https://github.com/apache/rocketmq/pull/11416).
+My contributions have landed in [Unsloth Zoo](https://github.com/unslothai/unsloth-zoo/pull/4204), [Unsloth](https://github.com/unslothai/unsloth/pull/24981) and [verl](https://github.com/verl-project/verl/pull/8458).
 
-### Research interests
+I built [**RewardFlip**](https://github.com/Eppiehu/RewardFlip) to compare two reward functions on the same GRPO completions. [Try the demo](https://eppiehu.github.io/RewardFlip/): the mean reward stays at 0.5, but all four advantages flip sign. You can also check your own scores locally in the browser.
 
-- **Reinforcement learning** · Policy gradients, reward design and on-policy distillation. I use small, reproducible examples to check how KL estimators change an update.
-- **Training systems** · Mixed precision, CUDA and distributed training. I’m interested in reducing memory use without changing the result.
+### Reducing GRPO memory use · [Unsloth Zoo #4138](https://github.com/unslothai/unsloth-zoo/pull/4138) (open)
 
-### Selected projects
+Why did memory keep growing when the forward pass already ran in chunks? Autograd kept every chunk's FP32 intermediates and masks alive until backward. My custom autograd function saves a normalizer per row during the forward pass, then recomputes gradients one chunk at a time.
 
-I built [**RewardFlip**](https://github.com/Eppiehu/RewardFlip) to check how changes to a reward function affect GRPO training signals. In the [interactive demo](https://eppiehu.github.io/RewardFlip/), mean reward stays at 0.5 while all four advantages change sign. You can also compare your own scores locally in the browser.
+[![Peak GRPO log-prob memory: RX 9060 XT from 13.18 to 6.04 GB; T4 from 10.73 to 5.10 GB.](./assets/grpo-memory.svg)](https://github.com/unslothai/unsloth-zoo/pull/4138#issuecomment-8178841109)
+
+[LeoBorcherding's independent benchmark](https://github.com/unslothai/unsloth-zoo/pull/4138#issuecomment-8178841109) found **bit-identical log-probabilities and gradients** on both GPUs. This synthetic benchmark measures the **GRPO log-probability forward and backward passes**, not a full training run. Each GPU uses a different memory baseline, so compare within each panel.
+
+### Other projects
 
 <table>
 <tr>
@@ -33,31 +36,41 @@ I compared two starting points for GRPO on three-number puzzles. Direct GRPO rea
 
 ### Open source
 
-<img src="./assets/terminal.svg" width="100%" alt="Selected PRs: merged in Unsloth, verl and RocketMQ; under review in PyTorch, Transformers, vLLM, Megatron-LM and verl">
-
-**Merged**
+**Merged · [View all](https://github.com/search?q=author%3AEppiehu+is%3Apr+is%3Amerged+-user%3AEppiehu&type=pullrequests)**
 
 | Project | PR | Change |
 | :-- | :-- | :-- |
+| **Unsloth Zoo** | [#4204](https://github.com/unslothai/unsloth-zoo/pull/4204) | Prevents an overflowing policy ratio from producing NaN gradients even when the clipped GRPO loss is finite. |
+| **Unsloth Zoo** | [#4039](https://github.com/unslothai/unsloth-zoo/pull/4039) | Keeps samples with zero weight from switching off the entropy bonus for other completions. |
 | **Unsloth** | [#24981](https://github.com/unslothai/unsloth/pull/24981) | Stops FP32 rounding from letting constant-reward groups dilute the GRPO signal. |
-| **Unsloth** | [#25217](https://github.com/unslothai/unsloth/pull/25217) | With a tiny reference such as `1.6e-19`, the numeric GRPO reward no longer gives `0` full credit. |
-| **Unsloth** | [#26182](https://github.com/unslothai/unsloth/pull/26182) | GRPO prompts keep their choice labels when the context mentions every option. |
 | **verl** | [#8458](https://github.com/verl-project/verl/pull/8458) | Rejects a detached k3 estimate as the policy-gradient reward in distillation: an update can increase reverse KL even fully on-policy with no clipping. Verified with exact expected-gradient tests. |
+| **evaltrust** | [#182](https://github.com/k-dickinson/evaltrust/pull/182), [#183](https://github.com/k-dickinson/evaltrust/pull/183) | Preserves group IDs and uses cluster-aware tests and intervals for pass/fail scores, so repeated samples from one task don’t count as independent evidence. |
 | **RocketMQ** | [#11416](https://github.com/apache/rocketmq/pull/11416), [#11414](https://github.com/apache/rocketmq/pull/11414), [#11399](https://github.com/apache/rocketmq/pull/11399) | `mqadmin` fixes: message counting, whitespace in message bodies, and a wrong flag in the docs. |
 
+**Open · [PyTorch #210696](https://github.com/pytorch/pytorch/pull/210696)** — I proposed a deterministic CUDA backward kernel for antialiased bilinear interpolation. Each input element gathers gradients in a fixed order instead of relying on atomic adds. The new `gradcheck` cases cover scales that change interpolation weights even when a dimension stays the same size.
+
 <details>
-<summary><b>Under review</b></summary>
-<br>
+<summary>More contributions and open PRs</summary>
+
+<img src="./assets/terminal.svg" width="100%" alt="Selected merged and open pull requests">
+
+**Other merged fixes**
 
 | Project | PR | Change |
 | :-- | :-- | :-- |
-| **PyTorch** | [#210696](https://github.com/pytorch/pytorch/pull/210696) | Adds a deterministic CUDA backward pass for antialiased bilinear interpolation. |
+| **Unsloth** | [#25217](https://github.com/unslothai/unsloth/pull/25217) | With a tiny reference such as `1.6e-19`, the numeric GRPO reward no longer gives `0` full credit. |
+| **Unsloth** | [#26182](https://github.com/unslothai/unsloth/pull/26182) | GRPO prompts keep their choice labels when the context mentions every option. |
+
+**Open**
+
+| Project | PR | Change |
+| :-- | :-- | :-- |
+| **PyTorch** | [#210900](https://github.com/pytorch/pytorch/pull/210900) | Promotes mixed dtypes in the backward pass of `torch.addr` and returns real gradients for real inputs. |
 | **Transformers** | [#52316](https://github.com/huggingface/transformers/pull/52316) | Keeps generation scores when the text-generation pipeline returns token IDs. |
 | **vLLM** | [#76438](https://github.com/vllm-project/vllm/pull/76438) | Fixes benchmark sweep plots that crash when curves are grouped by dict or list parameters. |
 | **Megatron-LM** | [#10946](https://github.com/NVIDIA/Megatron-LM/pull/10946) | Passes <code>compute_mtp_loss</code> through the Nemotron VL wrapper, so RL scoring can turn it off. |
 | **Unsloth Zoo** | [#4044](https://github.com/unslothai/unsloth-zoo/pull/4044) | Reuses a buffer in the GRPO entropy forward pass to lower peak memory. |
 | **Unsloth Zoo** | [#4040](https://github.com/unslothai/unsloth-zoo/pull/4040) | Skips the entropy backward pass when the adaptive bonus is zero. |
-| **Unsloth Zoo** | [#4039](https://github.com/unslothai/unsloth-zoo/pull/4039) | Keeps excluded samples from changing the adaptive entropy bonus. |
 | **verl** | [#9440](https://github.com/verl-project/verl/pull/9440) | Stabilizes the DPPO clipping decision when a token probability is close to one. |
 
 - **[verl #9034](https://github.com/verl-project/verl/pull/9034)**　A KL penalty placed in the reward acts only through the policy gradient, and only k1's expected gradient equals −∇KL; in a two-step example k3 even points the opposite way (cosine −0.89).

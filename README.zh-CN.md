@@ -2,18 +2,21 @@
 
 <p align="center"><a href="https://github.com/Eppiehu?tab=repositories">仓库</a> &nbsp;·&nbsp; <a href="https://github.com/search?q=is%3Apr+author%3AEppiehu&amp;type=pullrequests">我的 PR</a> &nbsp;·&nbsp; <a href="https://wangchuanglab.com/">主页</a> &nbsp;|&nbsp; <a href="https://github.com/Eppiehu">English</a> · <b>中文</b></p>
 
-我是 **Adrian**，北京大学硕士研究生，研究**大模型后训练与训练系统**。我常问自己：训练代码算出来的梯度，真的是公式里写的那个梯度吗？
+我是 **Adrian Wang**，北京大学软件与微电子学院硕士研究生。我研究**大模型后训练与强化学习系统**，关注两个问题：训练代码算出的梯度是否符合预期？在不改变梯度的前提下，能省下多少显存？
 
-**开源贡献者**：代码已合并至 [Unsloth](https://github.com/unslothai/unsloth/pull/24981)、[verl](https://github.com/verl-project/verl/pull/8458) 和 [Apache RocketMQ](https://github.com/apache/rocketmq/pull/11416)。
+我的代码已合并至 [Unsloth Zoo](https://github.com/unslothai/unsloth-zoo/pull/4204)、[Unsloth](https://github.com/unslothai/unsloth/pull/24981) 和 [verl](https://github.com/verl-project/verl/pull/8458)。
 
-### 研究方向
+我开发了 [**RewardFlip**](https://github.com/Eppiehu/RewardFlip)，用来比较同一组回答在两套奖励函数下的 GRPO 训练信号。[试试在线示例](https://eppiehu.github.io/RewardFlip/)：平均奖励仍是 0.5，四个回答的优势值却全部反号。也可以直接在浏览器里分析自己的数据，无需上传。
 
-- **强化学习** · 策略梯度、奖励设计与同策略蒸馏（On-Policy Distillation）。我用可复现的小例子，检验不同的 KL 估计量如何影响策略更新。
-- **训练系统** · 混合精度、CUDA 与分布式训练。我关注如何在不改变计算结果的前提下减少显存占用。
+### GRPO 显存优化 · [Unsloth Zoo #4138](https://github.com/unslothai/unsloth-zoo/pull/4138)（待审）
 
-### 代表项目
+前向计算已经分块，为什么显存还在增长？我发现 Autograd 会把每一块的 FP32 中间张量和掩码都保留到反向传播。我用自定义 Autograd 函数在前向计算时保存每行的归一化信息，在反向传播时分块重算梯度。
 
-我开发了 [**RewardFlip**](https://github.com/Eppiehu/RewardFlip)，用来检查修改奖励函数后，GRPO 的训练信号发生了什么变化。[在线示例](https://eppiehu.github.io/RewardFlip/)中，平均奖励保持在 0.5，但四个回答的优势值全部反号。你也可以在浏览器本地对比自己的评分数据。
+[![GRPO 对数概率算子的峰值显存：RX 9060 XT 从 13.18 降至 6.04 GB，T4 从 10.73 降至 5.10 GB。](./assets/grpo-memory.svg)](https://github.com/unslothai/unsloth-zoo/pull/4138#issuecomment-8178841109)
+
+[LeoBorcherding 的独立实测](https://github.com/unslothai/unsloth-zoo/pull/4138#issuecomment-8178841109)显示，两张卡上计算的对数概率和梯度均与基线逐位一致。这组合成数据只测了 **GRPO 对数概率的前向和反向计算**，不代表整次训练的显存降幅。两张卡的统计口径不同，请在同一卡内对比。
+
+### 其他项目
 
 <table>
 <tr>
@@ -33,31 +36,41 @@
 
 ### 开源贡献
 
-<img src="./assets/terminal.svg" width="100%" alt="部分 PR：已合并至 Unsloth、verl 和 RocketMQ；待审的涉及 PyTorch、Transformers、vLLM、Megatron-LM 和 verl">
-
-**已合并的 PR**
+**已合并 · [查看全部](https://github.com/search?q=author%3AEppiehu+is%3Apr+is%3Amerged+-user%3AEppiehu&type=pullrequests)**
 
 | 项目 | PR | 内容 |
 | :-- | :-- | :-- |
+| **Unsloth Zoo** | [#4204](https://github.com/unslothai/unsloth-zoo/pull/4204) | 修复策略概率比溢出时，GRPO 裁剪后的损失有限、梯度却变成 NaN 的问题。 |
+| **Unsloth Zoo** | [#4039](https://github.com/unslothai/unsloth-zoo/pull/4039) | 避免零权重样本让其他回答在下一步失去自适应熵奖励。 |
 | **Unsloth** | [#24981](https://github.com/unslothai/unsloth/pull/24981) | 避免 FP32 舍入误差让恒定奖励的分组稀释 GRPO 训练信号。 |
-| **Unsloth** | [#25217](https://github.com/unslothai/unsloth/pull/25217) | 标准答案是 `1.6e-19` 这种极小的数时，GRPO 数值奖励不再给 `0` 满分。 |
-| **Unsloth** | [#26182](https://github.com/unslothai/unsloth/pull/26182) | 背景材料提到全部选项时，GRPO 的 prompt 不再丢掉选项标签。 |
 | **verl** | [#8458](https://github.com/verl-project/verl/pull/8458) | 蒸馏时不再允许把 detach 后的 k3 估计量当作策略梯度的 reward：即使完全 on-policy、不做裁剪，更新也可能让反向 KL 上升。用精确期望梯度测试验证。 |
+| **evaltrust** | [#182](https://github.com/k-dickinson/evaltrust/pull/182)、[#183](https://github.com/k-dickinson/evaltrust/pull/183) | 保留评测数据的分组标识，按组计算二元结果的显著性和置信区间，避免把同一任务的重复样本当成独立证据。 |
 | **RocketMQ** | [#11416](https://github.com/apache/rocketmq/pull/11416)、[#11414](https://github.com/apache/rocketmq/pull/11414)、[#11399](https://github.com/apache/rocketmq/pull/11399) | 修复 `mqadmin` 的消息计数、消息体首尾空白被裁掉，以及文档里写错的参数。 |
 
+**待审 · [PyTorch #210696](https://github.com/pytorch/pytorch/pull/210696)** — 为抗锯齿双线性插值实现确定性 CUDA 反向传播。每个输入元素按固定顺序累加梯度，避免原子加法带来的结果波动。新增的 `gradcheck` 覆盖了缩放后尺寸不变、插值权重却改变的情况。
+
 <details>
-<summary><b>待审的 PR</b></summary>
-<br>
+<summary>更多贡献与待审 PR</summary>
+
+<img src="./assets/terminal.svg" width="100%" alt="部分已合并和待审的开源贡献">
+
+**其他已合并的修复**
 
 | 项目 | PR | 内容 |
 | :-- | :-- | :-- |
-| **PyTorch** | [#210696](https://github.com/pytorch/pytorch/pull/210696) | 为抗锯齿双线性插值增加确定性的 CUDA 反向计算。 |
+| **Unsloth** | [#25217](https://github.com/unslothai/unsloth/pull/25217) | 标准答案是 `1.6e-19` 这种极小的数时，GRPO 数值奖励不再给 `0` 满分。 |
+| **Unsloth** | [#26182](https://github.com/unslothai/unsloth/pull/26182) | 背景材料提到全部选项时，GRPO 的 prompt 不再丢掉选项标签。 |
+
+**待审**
+
+| 项目 | PR | 内容 |
+| :-- | :-- | :-- |
+| **PyTorch** | [#210900](https://github.com/pytorch/pytorch/pull/210900) | 让 `torch.addr` 的反向传播支持混合数据类型，并为实数输入返回实数梯度。 |
 | **Transformers** | [#52316](https://github.com/huggingface/transformers/pull/52316) | 文本生成流水线返回 token ID 时，一并保留生成分数。 |
 | **vLLM** | [#76438](https://github.com/vllm-project/vllm/pull/76438) | 修复按字典或列表参数分组时，压测对比图报错的问题。 |
 | **Megatron-LM** | [#10946](https://github.com/NVIDIA/Megatron-LM/pull/10946) | 让 Nemotron VL 封装层正确传递 <code>compute_mtp_loss</code>，RL 打分时可以关闭该损失。 |
 | **Unsloth Zoo** | [#4044](https://github.com/unslothai/unsloth-zoo/pull/4044) | GRPO 熵的前向计算复用缓冲区，降低显存峰值。 |
 | **Unsloth Zoo** | [#4040](https://github.com/unslothai/unsloth-zoo/pull/4040) | 自适应熵奖励为零时，跳过多余的反向计算。 |
-| **Unsloth Zoo** | [#4039](https://github.com/unslothai/unsloth-zoo/pull/4039) | 避免已排除的样本影响自适应熵奖励。 |
 | **verl** | [#9440](https://github.com/verl-project/verl/pull/9440) | 修复 token 概率接近 1 时，DPPO 误判是否裁剪的问题。 |
 
 - **[verl #9034](https://github.com/verl-project/verl/pull/9034)**　KL 惩罚放进 reward 时只通过策略梯度起作用，只有 k1 的期望梯度等于 −∇KL；k3 在两步的例子里方向甚至相反（cosine −0.89）。
