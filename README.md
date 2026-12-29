@@ -36,6 +36,8 @@ I compared two starting points for GRPO on three-number puzzles. Direct GRPO rea
 
 ### Open source
 
+<img src="./assets/terminal.svg" width="100%" alt="Selected merged and open pull requests">
+
 **Merged · [View all](https://github.com/search?q=author%3AEppiehu+is%3Apr+is%3Amerged+-user%3AEppiehu&type=pullrequests)**
 
 | Project | PR | Change |
@@ -51,8 +53,6 @@ I compared two starting points for GRPO on three-number puzzles. Direct GRPO rea
 
 <details>
 <summary>More contributions and open PRs</summary>
-
-<img src="./assets/terminal.svg" width="100%" alt="Selected merged and open pull requests">
 
 **Other merged fixes**
 

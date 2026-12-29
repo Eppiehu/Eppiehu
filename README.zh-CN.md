@@ -36,6 +36,8 @@
 
 ### 开源贡献
 
+<img src="./assets/terminal.svg" width="100%" alt="部分已合并和待审的开源贡献">
+
 **已合并 · [查看全部](https://github.com/search?q=author%3AEppiehu+is%3Apr+is%3Amerged+-user%3AEppiehu&type=pullrequests)**
 
 | 项目 | PR | 内容 |
@@ -51,8 +53,6 @@
 
 <details>
 <summary>更多贡献与待审 PR</summary>
-
-<img src="./assets/terminal.svg" width="100%" alt="部分已合并和待审的开源贡献">
 
 **其他已合并的修复**
 
