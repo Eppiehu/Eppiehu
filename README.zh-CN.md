@@ -46,7 +46,6 @@
 | **Unsloth Zoo** | [#4039](https://github.com/unslothai/unsloth-zoo/pull/4039) | 避免零权重样本让其他回答在下一步失去自适应熵奖励。 |
 | **Unsloth** | [#24981](https://github.com/unslothai/unsloth/pull/24981) | 避免 FP32 舍入误差让恒定奖励的分组稀释 GRPO 训练信号。 |
 | **verl** | [#8458](https://github.com/verl-project/verl/pull/8458) | 蒸馏时不再允许把 detach 后的 k3 估计量当作策略梯度的 reward：即使完全 on-policy、不做裁剪，更新也可能让反向 KL 上升。用精确期望梯度测试验证。 |
-| **evaltrust** | [#182](https://github.com/k-dickinson/evaltrust/pull/182)、[#183](https://github.com/k-dickinson/evaltrust/pull/183) | 保留评测数据的分组标识，按组计算二元结果的显著性和置信区间，避免把同一任务的重复样本当成独立证据。 |
 | **RocketMQ** | [#11416](https://github.com/apache/rocketmq/pull/11416)、[#11414](https://github.com/apache/rocketmq/pull/11414)、[#11399](https://github.com/apache/rocketmq/pull/11399) | 修复 `mqadmin` 的消息计数、消息体首尾空白被裁掉，以及文档里写错的参数。 |
 
 **待审 · [PyTorch #210696](https://github.com/pytorch/pytorch/pull/210696)** — 为抗锯齿双线性插值实现确定性 CUDA 反向传播。每个输入元素按固定顺序累加梯度，避免原子加法带来的结果波动。新增的 `gradcheck` 覆盖了缩放后尺寸不变、插值权重却改变的情况。

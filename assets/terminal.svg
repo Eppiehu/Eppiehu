@@ -1,37 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 492" width="1200" height="492" role="img" aria-label="Selected pull requests by Eppiehu">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 706" width="1200" height="706" role="img" aria-label="11 selected merged external PRs and 5 selected open PRs by Eppiehu">
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0f1a"/><stop offset="1" stop-color="#111827"/></linearGradient>
 <filter id="glow" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#ffffff" opacity="0.025"/></pattern>
 <style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:19px}</style>
 </defs>
-<rect width="1200" height="492" rx="16" fill="url(#bg)"/>
-<rect x="1" y="1" width="1198" height="490" rx="15" fill="none" stroke="#22d3ee" stroke-opacity="0.35"/>
+<rect width="1200" height="706" rx="16" fill="url(#bg)"/>
+<rect x="1" y="1" width="1198" height="704" rx="15" fill="none" stroke="#22d3ee" stroke-opacity="0.35"/>
 <rect width="1200" height="44" rx="16" fill="#161d2e"/><rect y="28" width="1200" height="16" fill="#161d2e"/>
 <circle cx="28" cy="22" r="7" fill="#f87171"/><circle cx="52" cy="22" r="7" fill="#fbbf24"/><circle cx="76" cy="22" r="7" fill="#34d399"/>
 <text x="600" y="28" text-anchor="middle" fill="#64748b" style="font-size:15px">eppiehu@pku: ~/open-source</text>
-<clipPath id="c0"><rect x="30" y="72" height="34" width="0"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.0000;0.0278;0.97;1" dur="18.0s" repeatCount="indefinite"/></rect></clipPath>
-<text x="36" y="96" clip-path="url(#c0)" fill="#e2e8f0"><tspan fill="#22d3ee">$</tspan> gh search prs --author Eppiehu  # selected work</text>
-<clipPath id="c1"><rect x="30" y="106" height="34" width="0"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.0389;0.0667;0.97;1" dur="18.0s" repeatCount="indefinite"/></rect></clipPath>
-<text x="36" y="130" clip-path="url(#c1)"><tspan fill="#34d399" filter="url(#glow)">✔ merged</tspan><tspan x="170" fill="#c4b5fd">unsloth#24981</tspan><tspan x="410" fill="#cbd5e1">GRPO: exclude constant-reward groups despite FP32 rounding</tspan></text>
-<clipPath id="c2"><rect x="30" y="140" height="34" width="0"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.0778;0.1056;0.97;1" dur="18.0s" repeatCount="indefinite"/></rect></clipPath>
-<text x="36" y="164" clip-path="url(#c2)"><tspan fill="#34d399" filter="url(#glow)">✔ merged</tspan><tspan x="170" fill="#c4b5fd">unsloth-zoo#4204</tspan><tspan x="410" fill="#cbd5e1">GRPO: prevent NaN gradients from clipped ratio overflow</tspan></text>
-<clipPath id="c3"><rect x="30" y="174" height="34" width="0"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.1167;0.1445;0.97;1" dur="18.0s" repeatCount="indefinite"/></rect></clipPath>
-<text x="36" y="198" clip-path="url(#c3)"><tspan fill="#34d399" filter="url(#glow)">✔ merged</tspan><tspan x="170" fill="#c4b5fd">unsloth-zoo#4039</tspan><tspan x="410" fill="#cbd5e1">GRPO: exclude zero-weight rows from entropy updates</tspan></text>
-<clipPath id="c4"><rect x="30" y="208" height="34" width="0"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.1556;0.1834;0.97;1" dur="18.0s" repeatCount="indefinite"/></rect></clipPath>
-<text x="36" y="232" clip-path="url(#c4)"><tspan fill="#34d399" filter="url(#glow)">✔ merged</tspan><tspan x="170" fill="#c4b5fd">verl#8458</tspan><tspan x="410" fill="#cbd5e1">detached k3 reward can ascend reverse KL → reject config</tspan></text>
-<clipPath id="c5"><rect x="30" y="242" height="34" width="0"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.1945;0.2223;0.97;1" dur="18.0s" repeatCount="indefinite"/></rect></clipPath>
-<text x="36" y="266" clip-path="url(#c5)"><tspan fill="#34d399" filter="url(#glow)">✔ merged</tspan><tspan x="170" fill="#c4b5fd">rocketmq#11416</tspan><tspan x="410" fill="#cbd5e1">consumeMessage -c 2 printed only 1 message</tspan></text>
-<clipPath id="c6"><rect x="30" y="276" height="34" width="0"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.2334;0.2612;0.97;1" dur="18.0s" repeatCount="indefinite"/></rect></clipPath>
-<text x="36" y="300" clip-path="url(#c6)"><tspan fill="#fbbf24" filter="url(#glow)">◷ open</tspan><tspan x="170" fill="#c4b5fd">pytorch#210696</tspan><tspan x="410" fill="#cbd5e1">CUDA: deterministic antialiased bilinear backward</tspan></text>
-<clipPath id="c7"><rect x="30" y="310" height="34" width="0"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.2723;0.3001;0.97;1" dur="18.0s" repeatCount="indefinite"/></rect></clipPath>
-<text x="36" y="334" clip-path="url(#c7)"><tspan fill="#fbbf24" filter="url(#glow)">◷ open</tspan><tspan x="170" fill="#c4b5fd">unsloth-zoo#4138</tspan><tspan x="410" fill="#cbd5e1">GRPO: recompute log-prob gradients in chunks</tspan></text>
-<clipPath id="c8"><rect x="30" y="344" height="34" width="0"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.3112;0.3390;0.97;1" dur="18.0s" repeatCount="indefinite"/></rect></clipPath>
-<text x="36" y="368" clip-path="url(#c8)"><tspan fill="#fbbf24" filter="url(#glow)">◷ open</tspan><tspan x="170" fill="#c4b5fd">vllm#76438</tspan><tspan x="410" fill="#cbd5e1">bench: fix sweep plots grouped by structured parameters</tspan></text>
-<clipPath id="c9"><rect x="30" y="378" height="34" width="0"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.3501;0.3779;0.97;1" dur="18.0s" repeatCount="indefinite"/></rect></clipPath>
-<text x="36" y="402" clip-path="url(#c9)"><tspan fill="#fbbf24" filter="url(#glow)">◷ open</tspan><tspan x="170" fill="#c4b5fd">megatron-lm#10946</tspan><tspan x="410" fill="#cbd5e1">forward compute_mtp_loss for RL scoring</tspan></text>
-<clipPath id="c10"><rect x="30" y="412" height="34" width="0"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.3890;0.4168;0.97;1" dur="18.0s" repeatCount="indefinite"/></rect></clipPath>
-<text x="36" y="436" clip-path="url(#c10)"><tspan fill="#fbbf24" filter="url(#glow)">◷ open</tspan><tspan x="170" fill="#c4b5fd">verl#9440</tspan><tspan x="410" fill="#cbd5e1">DPPO: stabilize binary KL clipping near probability one</tspan></text>
-<text x="36" y="464" fill="#22d3ee" opacity="0">$ <tspan fill="#e2e8f0">█</tspan><animate attributeName="opacity" values="0;0;1;0;1;0;1;1;0" keyTimes="0.0000;0.4278;0.4578;0.5078;0.5578;0.6078;0.6578;0.9700;1.0000" dur="18.0s" repeatCount="indefinite"/></text>
-<rect width="1200" height="492" rx="16" fill="url(#scan)"/>
+<text x="36" y="88" fill="#22d3ee">$ <tspan fill="#e2e8f0">gh search prs --author Eppiehu  # selected work</tspan></text>
+<text x="1160" y="88" text-anchor="end" fill="#34d399">11 merged · 4 repos<tspan dx="18" fill="#fbbf24">5 open</tspan></text>
+<path stroke="#29384c" d="M36 106H1164 M36 486H1164"/>
+<clipPath id="c0"><rect x="30" y="114" height="33" width="1140"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.018;0.035;0.985;1" dur="18s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="138" clip-path="url(#c0)"><tspan fill="#34d399" filter="url(#glow)">✔ merged</tspan><tspan x="170" fill="#c4b5fd">unsloth-zoo#4204</tspan><tspan x="410" fill="#cbd5e1">GRPO: prevent NaN gradients from clipped ratio overflow</tspan></text>
+<clipPath id="c1"><rect x="30" y="147" height="33" width="1140"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.036;0.053;0.985;1" dur="18s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="171" clip-path="url(#c1)"><tspan fill="#34d399" filter="url(#glow)">✔ merged</tspan><tspan x="170" fill="#c4b5fd">unsloth-zoo#4039</tspan><tspan x="410" fill="#cbd5e1">Exclude zero-weight rows from entropy updates</tspan></text>
+<clipPath id="c2"><rect x="30" y="180" height="33" width="1140"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.054;0.071;0.985;1" dur="18s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="204" clip-path="url(#c2)"><tspan fill="#34d399" filter="url(#glow)">✔ merged</tspan><tspan x="170" fill="#c4b5fd">unsloth#24981</tspan><tspan x="410" fill="#cbd5e1">Keep constant-reward groups out despite FP32 rounding</tspan></text>
+<clipPath id="c3"><rect x="30" y="213" height="33" width="1140"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.072;0.089;0.985;1" dur="18s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="237" clip-path="url(#c3)"><tspan fill="#34d399" filter="url(#glow)">✔ merged</tspan><tspan x="170" fill="#c4b5fd">unsloth#25217</tspan><tspan x="410" fill="#cbd5e1">Handle tiny reference answers in scientific notation</tspan></text>
+<clipPath id="c4"><rect x="30" y="246" height="33" width="1140"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.090;0.107;0.985;1" dur="18s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="270" clip-path="url(#c4)"><tspan fill="#34d399" filter="url(#glow)">✔ merged</tspan><tspan x="170" fill="#c4b5fd">unsloth#26182</tspan><tspan x="410" fill="#cbd5e1">Preserve choice labels in GRPO prompts</tspan></text>
+<clipPath id="c5"><rect x="30" y="279" height="33" width="1140"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.108;0.125;0.985;1" dur="18s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="303" clip-path="url(#c5)"><tspan fill="#34d399" filter="url(#glow)">✔ merged</tspan><tspan x="170" fill="#c4b5fd">unsloth#25225</tspan><tspan x="410" fill="#cbd5e1">Keep the minus sign on currency fractions</tspan></text>
+<clipPath id="c6"><rect x="30" y="312" height="33" width="1140"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.126;0.143;0.985;1" dur="18s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="336" clip-path="url(#c6)"><tspan fill="#34d399" filter="url(#glow)">✔ merged</tspan><tspan x="170" fill="#c4b5fd">unsloth#24810</tspan><tspan x="410" fill="#cbd5e1">Score fractions correctly before a comma</tspan></text>
+<clipPath id="c7"><rect x="30" y="345" height="33" width="1140"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.144;0.161;0.985;1" dur="18s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="369" clip-path="url(#c7)"><tspan fill="#34d399" filter="url(#glow)">✔ merged</tspan><tspan x="170" fill="#c4b5fd">verl#8458</tspan><tspan x="410" fill="#cbd5e1">Validate policy-gradient estimators for distillation</tspan></text>
+<clipPath id="c8"><rect x="30" y="378" height="33" width="1140"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.162;0.179;0.985;1" dur="18s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="402" clip-path="url(#c8)"><tspan fill="#34d399" filter="url(#glow)">✔ merged</tspan><tspan x="170" fill="#c4b5fd">rocketmq#11416</tspan><tspan x="410" fill="#cbd5e1">Fix message counts in mqadmin consumeMessage</tspan></text>
+<clipPath id="c9"><rect x="30" y="411" height="33" width="1140"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.180;0.197;0.985;1" dur="18s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="435" clip-path="url(#c9)"><tspan fill="#34d399" filter="url(#glow)">✔ merged</tspan><tspan x="170" fill="#c4b5fd">rocketmq#11414</tspan><tspan x="410" fill="#cbd5e1">Preserve whitespace in mqadmin sendMessage</tspan></text>
+<clipPath id="c10"><rect x="30" y="444" height="33" width="1140"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.198;0.215;0.985;1" dur="18s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="468" clip-path="url(#c10)"><tspan fill="#34d399" filter="url(#glow)">✔ merged</tspan><tspan x="170" fill="#c4b5fd">rocketmq#11399</tspan><tspan x="410" fill="#cbd5e1">Correct the consumeMessage flag in the docs</tspan></text>
+<clipPath id="c11"><rect x="30" y="498" height="33" width="1140"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.216;0.233;0.985;1" dur="18s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="522" clip-path="url(#c11)"><tspan fill="#fbbf24" filter="url(#glow)">◷ open</tspan><tspan x="170" fill="#c4b5fd">unsloth-zoo#4138</tspan><tspan x="410" fill="#cbd5e1">Recompute GRPO log-prob gradients in chunks</tspan></text>
+<clipPath id="c12"><rect x="30" y="531" height="33" width="1140"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.234;0.251;0.985;1" dur="18s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="555" clip-path="url(#c12)"><tspan fill="#fbbf24" filter="url(#glow)">◷ open</tspan><tspan x="170" fill="#c4b5fd">pytorch#210696</tspan><tspan x="410" fill="#cbd5e1">Deterministic CUDA backward for antialiased bilinear</tspan></text>
+<clipPath id="c13"><rect x="30" y="564" height="33" width="1140"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.252;0.269;0.985;1" dur="18s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="588" clip-path="url(#c13)"><tspan fill="#fbbf24" filter="url(#glow)">◷ open</tspan><tspan x="170" fill="#c4b5fd">megatron-lm#10946</tspan><tspan x="410" fill="#cbd5e1">Forward compute_mtp_loss for RL scoring</tspan></text>
+<clipPath id="c14"><rect x="30" y="597" height="33" width="1140"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.270;0.287;0.985;1" dur="18s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="621" clip-path="url(#c14)"><tspan fill="#fbbf24" filter="url(#glow)">◷ open</tspan><tspan x="170" fill="#c4b5fd">verl#9440</tspan><tspan x="410" fill="#cbd5e1">Stabilize binary KL clipping near probability one</tspan></text>
+<clipPath id="c15"><rect x="30" y="630" height="33" width="1140"><animate attributeName="width" values="0;0;1140;1140;0" keyTimes="0;0.288;0.305;0.985;1" dur="18s" repeatCount="indefinite"/></rect></clipPath>
+<text x="36" y="654" clip-path="url(#c15)"><tspan fill="#fbbf24" filter="url(#glow)">◷ open</tspan><tspan x="170" fill="#c4b5fd">vllm#76438</tspan><tspan x="410" fill="#cbd5e1">Group benchmark curves by structured parameters</tspan></text>
+<text x="36" y="683" fill="#22d3ee">$ <tspan fill="#e2e8f0">█<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></tspan></text>
+<rect width="1200" height="706" rx="16" fill="url(#scan)"/>
 </svg>
